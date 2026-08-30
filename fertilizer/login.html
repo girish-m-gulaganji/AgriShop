@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>Login | FertiShop Agricultural Supplies</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="js/login.tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+
+<header class="bg-surface-container-lowest dark:bg-surface-dim shadow-sm docked full-width top-0 z-50">
+  <div class="flex justify-between items-center px-container-margin py-md w-full max-w-7xl mx-auto">
+    <div class="flex items-center gap-md">
+      <a class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed" href="shop.html">FertiShop</a>
+      <nav class="hidden md:flex gap-lg ml-xl">
+        <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors duration-200" href="shop.html">Catalog</a>
+        <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors duration-200" href="shop.html">Fertilizers</a>
+        <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors duration-200" href="shop.html">Soil Care</a>
+        <a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-primary dark:hover:text-primary-fixed hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors duration-200" href="shop.html">Deals</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-md">
+      <a href="cart.html" class="flex items-center gap-xs font-label-md text-label-md bg-primary text-on-primary px-lg py-sm rounded-lg hover:opacity-80 active:scale-95 transition-all">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span>Cart</span>
+      </a>
+      <a href="signup.html" class="material-symbols-outlined text-primary dark:text-primary-fixed cursor-pointer text-[28px]">account_circle</a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-grow flex flex-col md:flex-row">
+  <section class="hidden md:flex md:w-1/2 relative overflow-hidden bg-primary-container">
+    <div class="absolute inset-0 z-0">
+      <div class="w-full h-full bg-cover bg-center opacity-60 mix-blend-overlay" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1axggG46pZn0pFewxJ5y1ae7zakp8g7eDg4-uFdkUyDwuQgiLGcBczJZn9CcEYl6GORcC73_yacFQLw3a-owRTtiAdtQ5UvASji_MPavel-UK8YQqTOJU7a_UES8DFMahE1UxLFDlGcTF8N-gjl2UH9esn4x2W8AvOyJfJRZf7eIsOLJjZt30rE_XPCgldXI6ar60rKdzc8VX1dqy1P2p-u-8uBuC0Ifjc4qGHDZj-t56BKcx5NlO5jx4KHRUR9NWkxjeYiS-qUTl')"></div>
+      <div class="absolute inset-0 bg-gradient-to-tr from-primary/40 to-transparent"></div>
+    </div>
+    <div class="relative z-10 w-full flex flex-col justify-center px-xl md:px-32 text-on-primary">
+      <h1 class="font-display text-display mb-lg leading-tight">Empowering Growth, Naturally.</h1>
+      <p class="font-body-lg text-body-lg max-w-md opacity-90 leading-relaxed">
+        Access specialized agricultural supplies and expert resources tailored for professional farmers and dedicated gardeners. Welcome back to the heart of productivity.
+      </p>
+      <div class="mt-xl grid grid-cols-2 gap-lg border-l-2 border-primary-fixed/30 pl-lg">
+        <div>
+          <span class="block font-headline-lg text-headline-lg font-bold text-primary-fixed">15k+</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider opacity-80">Active Farmers</span>
+        </div>
+        <div>
+          <span class="block font-headline-lg text-headline-lg font-bold text-primary-fixed">100%</span>
+          <span class="font-label-sm text-label-sm uppercase tracking-wider opacity-80">Organic Certified</span>
+        </div>
+      </div>
+    </div>
+    <canvas class="absolute inset-0 pointer-events-none opacity-30" id="atmosphereCanvas"></canvas>
+  </section>
+
+  <section class="w-full md:w-1/2 flex items-center justify-center p-container-margin bg-surface">
+    <div class="w-full max-w-md bg-surface-container-lowest p-xl rounded-xl shadow-lg border border-outline-variant/30">
+      <div class="flex flex-col items-center mb-xl">
+        <img alt="FertiShop Logo" class="h-20 w-20 mb-md object-contain" src="https://lh3.googleusercontent.com/aida/AP1WRLseWxDqHWYvW16KEJN7W0ePkiKpknJH3VRSGd88XgLraYNSR8Lpn3Mn16BUxB-XnV3x8Z8EYYnYTbROfh_Q2r9ZGedM0KbsbJkCJ6OuKq1pL8aNKWkPdKIRERgYvZgtZw5NO3MpbU4HqoaA2qgQZW4SYB4QpZGY_Mxf7DKsIZsRsGcWO0Q5bznm9KWC-FZEG8RB06mk0-lqasHTRVxtsO1TKsUif47BQT_Ij3-AUvAeSJxkMViIFnHi7vo"/>
+        <h2 class="font-headline-lg text-headline-lg text-primary">Account Login</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant text-center mt-xs">Enter your credentials to manage your inventory.</p>
+      </div>
+
+      <!-- Updated Form Route and Method -->
+      <form class="space-y-lg" action="/login" method="POST">
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface mb-xs" for="email">Email Address</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">mail</span>
+            <input name="email" class="w-full pl-[48px] pr-md py-sm border border-outline rounded-lg bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all text-body-md" id="email" placeholder="name@farm-company.com" required="" type="email"/>
+          </div>
+        </div>
+        <div>
+          <label class="block font-label-md text-label-md text-on-surface mb-xs" for="password">Password</label>
+          <div class="relative">
+            <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">lock</span>
+            <input name="password" class="w-full pl-[48px] pr-md py-sm border border-outline rounded-lg bg-surface focus:border-primary focus:ring-1 focus:ring-primary transition-all text-body-md" id="password" placeholder="••••••••" required="" type="password"/>
+          </div>
+        </div>
+        <div class="flex items-center justify-between">
+          <label class="flex items-center gap-xs cursor-pointer group">
+            <input name="remember" class="w-5 h-5 rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+            <span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-surface transition-colors">Remember Me</span>
+          </label>
+          <a class="font-label-md text-label-md text-secondary hover:underline" href="#">Forgot Password?</a>
+        </div>
+        <button class="w-full py-sm px-lg bg-primary text-on-primary font-headline-md text-headline-md rounded-lg shadow-sm hover:opacity-90 active:scale-[0.98] transition-all flex justify-center items-center gap-sm" type="submit">
+          <span>Login</span>
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </button>
+      </form>
+
+      <div class="mt-xl pt-xl border-t border-outline-variant flex flex-col items-center">
+        <p class="font-body-md text-body-md text-on-surface-variant">
+          New User? 
+          <!-- Linked to signup.html -->
+          <a class="text-secondary font-bold hover:underline ml-xs" href="signup.html">Create an Account</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="bg-surface-container-highest dark:bg-inverse-surface">
+  <div class="w-full px-container-margin py-xl flex flex-col md:flex-row justify-between items-center gap-md max-w-7xl mx-auto">
+    <div class="flex flex-col items-center md:items-start">
+      <span class="font-headline-md text-headline-md text-primary dark:text-primary-fixed mb-xs">FertiShop</span>
+      <p class="font-label-sm text-label-sm text-on-surface-variant dark:text-on-tertiary-container">© 2024 FertiShop Agricultural Supplies. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/login.js"></script>
+</body>
+</html>

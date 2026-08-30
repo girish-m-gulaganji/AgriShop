@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="js/product.tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/product.css">
+    <title>Product Details — AgriSupply FertiShop</title>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-surface-container-lowest border-b border-outline-variant shadow-sm">
+    <div class="flex justify-between items-center w-full px-container-margin py-md max-w-screen-2xl mx-auto">
+        <div class="flex items-center gap-xl">
+            <a class="font-display text-display text-primary tracking-tight font-extrabold" href="shop.html">FertiShop</a>
+            <nav class="hidden md:flex items-center gap-lg">
+                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs rounded" href="shop.html">Catalog</a>
+                <a class="text-primary font-bold border-b-2 border-primary pb-1" href="shop.html">Fertilizers</a>
+                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs rounded" href="shop.html">Soil Care</a>
+                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-sm py-xs rounded" href="shop.html">Deals</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-md">
+            <a href="login.html" class="p-sm rounded-full hover:bg-surface-container-low transition-all duration-200">
+                <span class="material-symbols-outlined text-primary">person</span>
+            </a>
+            <a href="cart.html" class="btn bg-emerald-700 text-white px-5 py-2 rounded-full flex items-center gap-2 hover:bg-emerald-800 transition-all shadow-sm font-medium text-sm">
+                <span class="material-symbols-outlined text-[18px]">shopping_cart</span>
+                <span>Cart</span>
+                <span id="cart-count" style="background: #e74c3c; color: white; border-radius: 50%; padding: 2px 7px; font-size: 12px; margin-left: 3px; font-weight: bold; display: none;">0</span>
+            </a>
+        </div>
+    </div>
+</header>
+
+<main class="pt-[100px] max-w-screen-2xl mx-auto px-container-margin mb-xl w-full flex-grow">
+    <!-- Breadcrumbs -->
+    <nav class="mb-lg flex items-center gap-xs text-on-surface-variant font-label-md text-label-md">
+        <a class="hover:text-primary transition-colors" href="shop.html">Home</a>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+        <a class="hover:text-primary transition-colors" href="shop.html">Catalog</a>
+        <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+        <span id="breadcrumb-product-name" class="text-primary font-bold">Premium Organic Compost</span>
+    </nav>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-xl">
+        <!-- Left Column: Image Gallery -->
+        <div class="space-y-md">
+            <div class="bg-white rounded-xl overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant aspect-square relative group">
+                <img id="main-product-image" class="w-full h-full object-cover transition-all duration-300" alt="Product Photograph" src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80"/>
+                <button class="absolute top-4 right-4 bg-white/80 backdrop-blur-sm p-sm rounded-full shadow-sm hover:bg-white text-error transition-colors">
+                    <span class="material-symbols-outlined font-bold">favorite</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Column: Product Details -->
+        <div class="flex flex-col justify-between gap-md">
+            <div>
+                <div class="inline-flex items-center px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm mb-sm font-bold">
+                    <span class="material-symbols-outlined text-[16px] mr-xs">local_fire_department</span>
+                    Featured Supply
+                </div>
+                <h1 id="product-title" class="font-headline-lg text-headline-lg text-primary mb-xs font-bold text-3xl">Premium Organic Compost</h1>
+                <div class="flex items-center gap-sm mb-md">
+                    <div class="flex items-center text-amber-500">
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star</span>
+                        <span class="material-symbols-outlined text-[18px]">star_half</span>
+                    </div>
+                    <span class="text-on-surface-variant font-label-md text-label-md text-sm">4.8 (128 Verified Reviews)</span>
+                </div>
+            </div>
+            
+            <div class="p-lg bg-white rounded-xl border border-outline-variant shadow-[0px_4px_12px_rgba(0,0,0,0.05)]">
+                <div class="flex items-baseline gap-md mb-lg">
+                    <span id="product-price" class="text-3xl font-bold text-primary">₹1,200</span>
+                    <span id="product-original-price" class="text-on-surface-variant line-through font-body-md text-body-md">₹1,500</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-md mb-xl">
+                    <div class="space-y-xs">
+                        <span class="text-on-surface-variant font-label-sm text-xs">Brand</span>
+                        <p id="product-brand" class="text-primary font-bold font-body-md text-body-md">NatureFarm</p>
+                    </div>
+                    <div class="space-y-xs">
+                        <span class="text-on-surface-variant font-label-sm text-xs">Weight / Size</span>
+                        <p id="product-weight" class="text-primary font-bold font-body-md text-body-md">25kg Bag</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-lg mb-lg">
+                    <div class="flex items-center border border-outline-variant rounded-lg bg-surface-container-low h-12">
+                        <button class="px-md hover:text-secondary transition-colors cursor-pointer" onclick="decrement()"><span class="material-symbols-outlined">remove</span></button>
+                        <span class="w-12 text-center font-bold font-body-md text-body-md" id="quantity">1</span>
+                        <button class="px-md hover:text-secondary transition-colors cursor-pointer" onclick="increment()"><span class="material-symbols-outlined">add</span></button>
+                    </div>
+                    <button id="add-to-cart-btn" class="flex-1 bg-primary text-white h-12 rounded-lg font-bold hover:bg-opacity-90 transition-all flex items-center justify-center gap-sm shadow-md cursor-pointer">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        Add to Cart
+                    </button>
+                </div>
+                
+                <button id="buy-now-btn" class="w-full bg-emerald-800 text-white h-12 rounded-lg font-bold hover:bg-emerald-900 transition-all shadow-md cursor-pointer">
+                    Buy Now
+                </button>
+                
+                <div class="mt-lg flex items-center gap-md text-on-surface-variant font-label-sm text-label-sm text-xs">
+                    <div class="flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[20px] text-secondary">local_shipping</span>
+                        Free Express Delivery
+                    </div>
+                    <div class="flex items-center gap-xs">
+                        <span class="material-symbols-outlined text-[20px] text-secondary">verified_user</span>
+                        Quality Guaranteed
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Details Tabs -->
+    <section class="mt-xl">
+        <div class="flex border-b border-outline-variant mb-lg overflow-x-auto">
+            <button class="tab-btn px-xl py-md border-b-2 border-primary text-primary font-bold font-label-md text-label-md whitespace-nowrap transition-colors" onclick="switchTab(this, 'tab-description')">Description</button>
+            <button class="tab-btn px-xl py-md text-on-surface-variant hover:text-primary font-medium font-label-md text-label-md whitespace-nowrap transition-colors" onclick="switchTab(this, 'tab-howtouse')">How to Use</button>
+            <button class="tab-btn px-xl py-md text-on-surface-variant hover:text-primary font-medium font-label-md text-label-md whitespace-nowrap transition-colors" onclick="switchTab(this, 'tab-reviews')">Reviews</button>
+            <button class="tab-btn px-xl py-md text-on-surface-variant hover:text-primary font-medium font-label-md text-label-md whitespace-nowrap transition-colors" onclick="switchTab(this, 'tab-faqs')">FAQs</button>
+        </div>
+        
+        <!-- Tab Panes Container -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-xl">
+            <!-- Dynamic Content Area -->
+            <div class="md:col-span-2 space-y-md">
+                <div id="tab-description" class="tab-content block animate-fadeIn">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-md font-semibold">Nurture Your Soil with Expert-Grade Nutrients</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                        Our Premium Organic Compost is a meticulously aged blend of organic matter designed to rejuvenate depleted soils and boost plant health naturally. Sourced from sustainable agricultural waste and enriched with nutrient-dense vermicompost, this 25kg bag provides everything your garden needs for a successful growing season.
+                    </p>
+                    <ul class="space-y-sm">
+                        <li class="flex items-start gap-sm">
+                            <span class="material-symbols-outlined text-secondary">check_circle</span>
+                            <span class="text-on-surface">Rich in Nitrogen, Phosphorus, and Potassium (NPK) for balanced growth.</span>
+                        </li>
+                        <li class="flex items-start gap-sm">
+                            <span class="material-symbols-outlined text-secondary">check_circle</span>
+                            <span class="text-on-surface">Improves soil structure and water retention by up to 30%.</span>
+                        </li>
+                        <li class="flex items-start gap-sm">
+                            <span class="material-symbols-outlined text-secondary">check_circle</span>
+                            <span class="text-on-surface">pH balanced (6.5 - 7.5) suitable for a wide range of horticultural applications.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="tab-howtouse" class="tab-content hidden animate-fadeIn">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-md font-semibold">Application Guidelines</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-md leading-relaxed">
+                        To yield optimum results, apply our premium organic compost directly within root zones or evenly over beds during soil preparation periods:
+                    </p>
+                    <ol class="list-decimal list-inside space-y-md text-on-surface-variant">
+                        <li><strong>For Flower Beds & Vegetable Gardens:</strong> Spread a 2-3 inch layer of compost over the planting zone and till or turn it into the top 6 inches of garden soil.</li>
+                        <li><strong>For Container Plants:</strong> Mix 1 part compost with 3 parts premium potting soil before planting. Top-dress every 3 months.</li>
+                        <li><strong>For Established Shrubs & Trees:</strong> Top dress the soil above active root profiles, keeping compost at least 3 inches away from the wood trunks.</li>
+                    </ol>
+                </div>
+
+                <div id="tab-reviews" class="tab-content hidden animate-fadeIn">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-md font-semibold">Customer Ratings & Feedback</h2>
+                    <div class="space-y-md">
+                        <div class="border-b border-outline-variant pb-md">
+                            <div class="flex items-center gap-xs mb-1">
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="ml-sm font-semibold text-primary">Excellent Product!</span>
+                            </div>
+                            <p class="text-on-surface-variant font-body-md text-sm">"The difference in my tomato patch is unbelievable. Deep rich soil consistency and zero weed seeds." - R. Patel</p>
+                        </div>
+                        <div class="border-b border-outline-variant pb-md">
+                            <div class="flex items-center gap-xs mb-1">
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary filled-star text-[18px]">star</span>
+                                <span class="material-symbols-outlined text-secondary text-[18px]">star</span>
+                                <span class="ml-sm font-semibold text-primary">Highly Recommend for Container Gardens</span>
+                            </div>
+                            <p class="text-on-surface-variant font-body-md text-sm">"Really dark and moisture-retentive compost. My house plants look greener and healthier." - S. Rao</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-faqs" class="tab-content hidden animate-fadeIn">
+                    <h2 class="font-headline-md text-headline-md text-primary mb-md font-semibold">Frequently Asked Questions</h2>
+                    <div class="space-y-md">
+                        <div>
+                            <h4 class="font-bold text-primary mb-1">Is this compost completely odor-free?</h4>
+                            <p class="text-on-surface-variant text-sm">Yes, because it goes through a fully managed aeration and aging process, it smells just like fresh forest soil with no foul odor.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-primary mb-1">Can I use this directly without soil?</h4>
+                            <p class="text-on-surface-variant text-sm">It is highly concentrated in nutrients, so we recommend mixing it with existing clay/soil or aeration elements (like perlite) instead of planting directly into 100% compost.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Key Features Sidebar Banner -->
+            <div class="bg-surface-container-high p-lg rounded-xl h-fit">
+                <h3 class="font-headline-md text-headline-md text-primary mb-md font-bold">Key Features</h3>
+                <div class="flex flex-wrap gap-sm">
+                    <span class="px-md py-sm bg-primary/10 text-primary-container rounded-full font-label-sm text-label-sm font-medium">Odor-Free</span>
+                    <span class="px-md py-sm bg-primary/10 text-primary-container rounded-full font-label-sm text-label-sm font-medium">Sustainably Sourced</span>
+                    <span class="px-md py-sm bg-primary/10 text-primary-container rounded-full font-label-sm text-label-sm font-medium">Weed-Seed Free</span>
+                    <span class="px-md py-sm bg-primary/10 text-primary-container rounded-full font-label-sm text-label-sm font-medium">Pathogen Free</span>
+                    <span class="px-md py-sm bg-primary/10 text-primary-container rounded-full font-label-sm text-label-sm font-medium">Slow Release</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recommended Products -->
+    <section class="mt-[80px]">
+        <div class="flex justify-between items-end mb-lg">
+            <div>
+                <h2 class="font-headline-lg text-headline-lg text-primary font-bold text-2xl">Recommended Products</h2>
+                <p class="text-on-surface-variant font-body-md text-body-md">Commonly purchased with organic compost</p>
+            </div>
+            <button class="text-secondary font-bold flex items-center gap-xs hover:underline transition-all">
+                View All Soil Care
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </button>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+            <!-- Product Card 1 -->
+            <div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-lg transition-shadow group">
+                <div class="h-56 relative overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Professional 18-piece high-quality stainless steel garden tool set" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBj3Y11AIeoH33dt4mcGL-w4JAS9DnRC6WlMcuEZpwPsv2PJebXty8BheosN1Hcmw06MO4ur9ciR_fqPqIxNE2rVgHHi2KRdDFdlxLBy-ATDNKlHGGuSmn2oQXjnbaEXyAh1NK2GFQPaRxitPawZxgifeUmV5MgEjoy_KDQO7r6Kz0PQNzVzOXVgOq7cKdhBs2TwVBr-Q7LCc3Da41w7pt-BBfd4Vye9hBs_rVT-QvJ3OgJ5b8tlZCGyS0j_NmLW4u6aO8qd5MyIR0R"/>
+                    <span class="absolute top-2 left-2 bg-secondary text-white px-sm py-xs rounded font-label-sm text-label-sm font-semibold">New</span>
+                </div>
+                <div class="p-md">
+                    <h3 class="font-headline-md text-headline-md text-primary truncate mb-xs font-bold">Professional Tool Kit</h3>
+                    <div class="flex items-center gap-xs mb-sm">
+                        <span class="material-symbols-outlined text-secondary text-[16px] filled-star">star</span>
+                        <span class="text-on-surface-variant text-[14px]">4.8</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">₹3,499</span>
+                        <button class="p-sm bg-surface-container-low rounded-full hover:bg-secondary hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Card 2 -->
+            <div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-lg transition-shadow group">
+                <div class="h-56 relative overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="500ml bottle of Concentrated Liquid Seaweed Fertilizer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVVMucNYPVooKbv0EOXyCoHyJzWnDMr0IhTuEs05L_DiSXlIZjBrCvT9l0Q16bNdkb-81Pa2npIhxFM1G8MAw3MVMThMwyEYAHDWAnEyYeVhUOVBisnoqoR6YuQsy8ID3yK3_TaVfxFNuNLPcBBNpYzNMpCvsQjPfo1DCOvO1YtwNGkXeT142kEfX45DEsAu_Ef-WswgK0UOTn1wcOZKgq_z2TjqB7NTPxEuMx9nfUv3CcjE8mVeyc5Lsk395D1mvRX0QFjiWTFNoS"/>
+                </div>
+                <div class="p-md">
+                    <h3 class="font-headline-md text-headline-md text-primary truncate mb-xs font-bold">Liquid Seaweed Extract</h3>
+                    <div class="flex items-center gap-xs mb-sm">
+                        <span class="material-symbols-outlined text-secondary text-[16px] filled-star">star</span>
+                        <span class="text-on-surface-variant text-[14px]">4.9</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">₹650</span>
+                        <button class="p-sm bg-surface-container-low rounded-full hover:bg-secondary hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Card 3 -->
+            
+<!-- Product Card 3 -->
+            <div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-lg transition-shadow group">
+                <div class="h-56 relative overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="1kg box of Premium Neem Cake Organic Fertilizer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTN8v59xGf38y60_zJvGfDxlXy9C9N-V8B5mCwM5vPxY1m9fDx9kM_P8v7R4PqOxNeMDk2MzQ0-U9wR7n3kL1v-RqmGxK5NzM3NDU" />
+                    <span class="absolute top-2 left-2 bg-error-container text-on-error-container px-sm py-xs rounded font-label-sm text-label-sm font-semibold">15% OFF</span>
+                </div>
+                <div class="p-md">
+                    <h3 class="font-headline-md text-headline-md text-primary truncate mb-xs font-bold">Pure Neem Cake Powder</h3>
+                    <div class="flex items-center gap-xs mb-sm">
+                        <span class="material-symbols-outlined text-secondary text-[16px] filled-star">star</span>
+                        <span class="text-on-surface-variant text-[14px]">4.7</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">₹340</span>
+                        <button class="p-sm bg-surface-container-low rounded-full hover:bg-secondary hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Product Card 4 -->
+            <div class="bg-white rounded-xl border border-outline-variant overflow-hidden shadow-[0px_4px_12px_rgba(0,0,0,0.05)] hover:shadow-lg transition-shadow group">
+                <div class="h-56 relative overflow-hidden">
+                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Heavy-duty 2-liter compression pump garden pressure sprayer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuHX0V4b8xGf38y60_zJvGfDxlXy9C9N-V8B5mCwM5vPxY1m9fDx9kM_P8v7R4PqOxNeMDk2MzQ0-U9wR7n3kL1v-RqmGxK5NzM3NDU" />
+                </div>
+                <div class="p-md">
+                    <h3 class="font-headline-md text-headline-md text-primary truncate mb-xs font-bold">Garden Pressure Sprayer (2L)</h3>
+                    <div class="flex items-center gap-xs mb-sm">
+                        <span class="material-symbols-outlined text-secondary text-[16px] filled-star">star</span>
+                        <span class="text-on-surface-variant text-[14px]">4.6</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="text-primary font-bold text-lg">₹499</span>
+                        <button class="p-sm bg-surface-container-low rounded-full hover:bg-secondary hover:text-white transition-colors">
+                            <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-tertiary dark:bg-tertiary-container text-on-tertiary px-container-margin py-xl grid grid-cols-1 md:grid-cols-4 gap-lg">
+    <div class="space-y-md">
+        <h2 class="font-headline-md text-headline-md text-on-tertiary font-bold">FertiShop</h2>
+        <p class="font-body-md text-body-md text-tertiary-fixed-dim leading-relaxed">Providing premium agricultural supplies and expertise to help your green spaces thrive with sustainable solutions.</p>
+    </div>
+    <div>
+        <h4 class="font-label-md text-label-md uppercase tracking-wider mb-md text-on-tertiary font-semibold">Quick Links</h4>
+        <ul class="space-y-sm">
+            <li><a class="text-tertiary-fixed-dim hover:text-on-tertiary hover:translate-x-1 transition-transform duration-200 inline-block font-body-md text-body-md" href="#">About Us</a></li>
+            <li><a class="text-tertiary-fixed-dim hover:text-on-tertiary hover:translate-x-1 transition-transform duration-200 inline-block font-body-md text-body-md" href="#">Sustainability</a></li>
+            <li><a class="text-tertiary-fixed-dim hover:text-on-tertiary hover:translate-x-1 transition-transform duration-200 inline-block font-body-md text-body-md" href="#">Store Locator</a></li>
+            <li><a class="text-tertiary-fixed-dim hover:text-on-tertiary hover:translate-x-1 transition-transform duration-200 inline-block font-body-md text-body-md" href="#">Contact Support</a></li>
+        </ul>
+    </div>
+    <div>
+        <h4 class="font-label-md text-label-md uppercase tracking-wider mb-md text-on-tertiary font-semibold">Customer Care</h4>
+        <ul class="space-y-sm">
+            <li><a class="text-tertiary-fixed-dim hover:text-on-tertiary hover:translate-x-1 transition-transform duration-200 inline-block font-body-md text-body-md" href="#">Shipping Policy</a></li>
+            <li><a class="text-tertiary-fixed-dim hover:text-on-tertiary hover:translate-x-1 transition-transform duration-200 inline-block font-body-md text-body-md" href="#">Returns</a></li>
+            <li><a class="text-tertiary-fixed-dim hover:text-on-tertiary hover:translate-x-1 transition-transform duration-200 inline-block font-body-md text-body-md" href="#">Privacy Policy</a></li>
+        </ul>
+    </div>
+    <div>
+        <h4 class="font-label-md text-label-md uppercase tracking-wider mb-md text-on-tertiary font-semibold">Newsletter</h4>
+        <p class="font-body-md text-body-md text-tertiary-fixed-dim mb-md">Join our farming community for expert tips and exclusive deals.</p>
+        <div class="flex gap-xs">
+            <input class="bg-tertiary-container border border-outline rounded px-md py-sm flex-1 text-white focus:ring-2 focus:ring-secondary-fixed focus:outline-none" placeholder="Email Address" type="email"/>
+            <button class="bg-secondary px-md py-sm rounded font-bold hover:bg-secondary-fixed hover:text-on-secondary transition-colors">Join</button>
+        </div>
+        <p class="mt-xl font-label-sm text-label-sm text-tertiary-fixed-dim">© 2026 FertiShop Agricultural Supplies. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="js/chat.js"></script>
+<script src="js/product.js"></script>
+</body>
+</html>

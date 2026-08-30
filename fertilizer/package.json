@@ -1,0 +1,26 @@
+{
+  "name": "fertilizer",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "http-proxy-middleware": "^4.2.0",
+    "mysql2": "^3.23.0",
+    "pg": "^8.22.0",
+    "razorpay": "^2.9.4"
+  }
+}

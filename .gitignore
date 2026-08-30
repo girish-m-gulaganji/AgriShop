@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment and secrets
+.env
+*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Java / Maven build output
+target/
+*.class
+*.jar
+*.war
+
+# IDE & OS files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.DS_Store
+Thumbs.db
