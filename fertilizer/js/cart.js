@@ -256,6 +256,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function goToOrderConfirmation(orderId, amount, method) {
         const cartItems = getStoredCart();
+        const savedAddress = JSON.parse(localStorage.getItem('fertishop_address')) || {};
+        const customerEmail = savedAddress.email || 'farmer@agrisupply.com';
+
         saveOrderToHistory({
             orderId: orderId,
             amount: amount,
@@ -264,6 +267,23 @@ document.addEventListener('DOMContentLoaded', () => {
             items: cartItems,
             status: 'Processing'
         });
+
+        // Trigger Automated Email Receipt & Loyalty Rewards in background
+        try {
+            fetch('/api/notify/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ orderId, amount, email: customerEmail, items: cartItems })
+            });
+
+            fetch('/api/loyalty/earn', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: customerEmail, orderAmount: amount })
+            });
+        } catch (e) {
+            console.log('Background tasks skipped:', e.message);
+        }
 
         localStorage.removeItem('fertishop_cart');
         const params = new URLSearchParams({ orderid: orderId, amount: amount });

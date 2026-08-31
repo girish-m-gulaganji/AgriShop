@@ -197,22 +197,46 @@ function sendFertiBotMessage() {
                 ${escapeHtml(query)}
             </div>
         </div>
-    `;
     messagesContainer.insertAdjacentHTML('beforeend', userMsgHtml);
     input.value = '';
     messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
-    setTimeout(() => {
-        const decision = findExpertDecision(query);
-        let botMsgHtml = '';
+    // Typing indicator
+    const typingId = 'typing-' + Date.now();
+    const typingHtml = `
+        <div id="${typingId}" class="bg-emerald-50 text-emerald-800 p-2.5 rounded-2xl rounded-tl-none max-w-[70%] font-bold text-xs flex items-center gap-1.5 border border-emerald-200">
+            <span class="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce"></span>
+            <span class="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce [animation-delay:0.2s]"></span>
+            <span class="w-1.5 h-1.5 bg-emerald-600 rounded-full animate-bounce [animation-delay:0.4s]"></span>
+            <span class="text-[11px] text-emerald-900 font-semibold ml-1">FertiBot is analyzing...</span>
+        </div>
+    `;
+    messagesContainer.insertAdjacentHTML('beforeend', typingHtml);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
 
-        if (decision) {
-            botMsgHtml = `
-                <div class="bg-emerald-100 text-emerald-950 p-3.5 rounded-2xl rounded-tl-none max-w-[90%] space-y-2 font-medium">
-                    <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 border-b border-emerald-300/60 pb-1">
-                        🎯 Agronomic Decision: ${decision.disease}
-                    </div>
-                    <div class="whitespace-pre-line text-xs leading-relaxed text-slate-800">${decision.prescription}</div>
+    try {
+        const res = await fetch('/ai/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: query })
+        });
+
+        const data = await res.json();
+        const typingEl = document.getElementById(typingId);
+        if (typingEl) typingEl.remove();
+
+        if (data.success && data.reply) {
+            // Format Gemini markdown text
+            const formatted = data.reply
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\n\n/g, '<br><br>')
+                .replace(/\n- /g, '<br>• ');
+
+            // Check if catalog products should be attached
+            const decision = findExpertDecision(query);
+            let productSnippet = '';
+            if (decision) {
+                productSnippet = `
                     <div class="p-2.5 bg-white rounded-xl border border-emerald-300 flex items-center justify-between gap-2 mt-2 shadow-xs">
                         <div class="flex items-center gap-2 min-w-0">
                             <img src="${decision.productImg}" class="w-10 h-10 rounded object-cover flex-shrink-0 border border-slate-200"/>
@@ -226,19 +250,66 @@ function sendFertiBotMessage() {
                             <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span> Add
                         </button>
                     </div>
-                </div>
-            `;
-        } else {
-            botMsgHtml = `
-                <div class="bg-emerald-100 text-emerald-950 p-3 rounded-2xl rounded-tl-none max-w-[90%] font-medium">
-                    🌾 For general soil rejuvenation and balanced root nutrition, apply **Soluble NPK 19-19-19 (5 kg)** along with **Organic Bio-Compost (25 kg)**.
-                </div>
-            `;
-        }
+                `;
+            }
 
-        messagesContainer.insertAdjacentHTML('beforeend', botMsgHtml);
-        messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    }, 500);
+            const aiMsgHtml = `
+                <div class="bg-emerald-100 text-emerald-950 p-3.5 rounded-2xl rounded-tl-none max-w-[90%] space-y-2 font-medium">
+                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-900 border-b border-emerald-300/60 pb-1 flex items-center justify-between">
+                        <span>🤖 FertiBot AI Agronomist</span>
+                        <span class="text-[9px] bg-emerald-200 text-emerald-800 px-1.5 py-0.2 rounded font-bold">Gemini Live</span>
+                    </div>
+                    <div class="text-xs leading-relaxed text-slate-800">${formatted}</div>
+                    ${productSnippet}
+                </div>
+            `;
+            messagesContainer.insertAdjacentHTML('beforeend', aiMsgHtml);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            return;
+        }
+    } catch (err) {
+        console.warn('AI chat error, using decision engine fallback:', err);
+    }
+
+    // Fallback handling
+    const typingEl = document.getElementById(typingId);
+    if (typingEl) typingEl.remove();
+
+    const decision = findExpertDecision(query);
+    let botMsgHtml = '';
+
+    if (decision) {
+        botMsgHtml = `
+            <div class="bg-emerald-100 text-emerald-950 p-3.5 rounded-2xl rounded-tl-none max-w-[90%] space-y-2 font-medium">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-900 border-b border-emerald-300/60 pb-1">
+                    🎯 Agronomic Decision: ${decision.disease}
+                </div>
+                <div class="whitespace-pre-line text-xs leading-relaxed text-slate-800">${decision.prescription}</div>
+                <div class="p-2.5 bg-white rounded-xl border border-emerald-300 flex items-center justify-between gap-2 mt-2 shadow-xs">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <img src="${decision.productImg}" class="w-10 h-10 rounded object-cover flex-shrink-0 border border-slate-200"/>
+                        <div class="truncate">
+                            <span class="font-bold text-xs text-emerald-900 block truncate">${decision.productName}</span>
+                            <span class="text-[11px] text-emerald-700 font-bold">₹${decision.productPrice}</span>
+                        </div>
+                    </div>
+                    <button onclick="addBotItemToCart(${decision.productId}, '${decision.productName}', ${decision.productPrice}, '${decision.productImg}')" 
+                            class="bg-emerald-800 text-white px-3 py-1.5 rounded-lg text-xs font-bold hover:bg-emerald-900 cursor-pointer flex-shrink-0 shadow-sm flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">add_shopping_cart</span> Add
+                    </button>
+                </div>
+            </div>
+        `;
+    } else {
+        botMsgHtml = `
+            <div class="bg-emerald-100 text-emerald-950 p-3 rounded-2xl rounded-tl-none max-w-[90%] font-medium">
+                🌾 For general soil rejuvenation and balanced root nutrition, apply **Soluble NPK 19-19-19 (5 kg)** along with **Organic Bio-Compost (25 kg)**.
+            </div>
+        `;
+    }
+
+    messagesContainer.insertAdjacentHTML('beforeend', botMsgHtml);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
 }
 
 function findExpertDecision(query) {

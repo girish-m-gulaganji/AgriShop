@@ -9,6 +9,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
     <script src="js/placeorder.tailwind-config.js"></script>
     <link rel="stylesheet" href="css/placeorder.css">
+    <!-- Leaflet OpenStreetMap CDN -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body class="bg-background text-on-surface min-h-screen flex flex-col justify-between">
 
@@ -82,6 +85,18 @@
             </div>
         </div>
 
+        <!-- Live GPS Delivery Fleet Map -->
+        <div class="bg-surface-container-low rounded-xl p-4 text-left border border-outline-variant/30 space-y-2">
+            <div class="flex justify-between items-center text-xs font-bold text-slate-800">
+                <span class="flex items-center gap-1"><span class="material-symbols-outlined text-emerald-700 text-base">near_me</span> Live Fleet GPS Route</span>
+                <span class="text-emerald-800 font-extrabold text-[11px] bg-emerald-100 px-2 py-0.5 rounded-md">Agent: Vikram Singh (Active)</span>
+            </div>
+            <div id="delivery-map" class="w-full h-48 rounded-xl border border-slate-200 shadow-xs z-10"></div>
+            <p class="text-[11px] text-slate-500 flex items-center gap-1 pt-1">
+                <span class="material-symbols-outlined text-sm text-slate-400">info</span> Dispatch Hub ➔ Farm Delivery Destination (Estimated: 25 mins)
+            </p>
+        </div>
+
         <!-- Dynamic Redirection Buttons -->
         <div class="pt-2 flex flex-col sm:flex-row gap-3">
             <button onclick="triggerInvoiceDownload()" class="flex-1 py-3 px-4 bg-emerald-800 text-white font-bold rounded-xl hover:bg-emerald-900 active:scale-[0.98] transition-all text-center text-sm shadow-md cursor-pointer flex items-center justify-center gap-1">
@@ -135,6 +150,45 @@
         const method = currentOrder && currentOrder.method ? currentOrder.method : 'Online Payment';
         downloadInvoice(orderId, amount, method, items);
     }
+
+    // Initialize Leaflet Live GPS Map
+    window.addEventListener('DOMContentLoaded', () => {
+        try {
+            const mapContainer = document.getElementById('delivery-map');
+            if (mapContainer && typeof L !== 'undefined') {
+                // Coordinates around Karnataka agricultural hub (Mandya / Hassan)
+                const hubCoords = [12.5218, 76.8951]; // Mandya Agri Hub
+                const farmCoords = [12.5450, 76.9200]; // Farmer Destination
+
+                const map = L.map('delivery-map').setView([12.5334, 76.9075], 13);
+
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 19,
+                    attribution: '© OpenStreetMap'
+                }).addTo(map);
+
+                // Hub Marker
+                L.marker(hubCoords).addTo(map)
+                    .bindPopup('<b>🏢 AgriSupply Dispatch Center</b><br>Shipment packed & dispatched.')
+                    .openPopup();
+
+                // Farmer Destination Marker
+                L.marker(farmCoords).addTo(map)
+                    .bindPopup('<b>🌾 Farmer Destination</b><br>Mandya Agricultural Belt.');
+
+                // Route Polyline
+                const route = L.polyline([hubCoords, [12.5300, 76.9050], farmCoords], {
+                    color: '#047857',
+                    weight: 4,
+                    dashArray: '8, 8'
+                }).addTo(map);
+
+                map.fitBounds(route.getBounds(), { padding: [20, 20] });
+            }
+        } catch (err) {
+            console.warn('Map initialization:', err);
+        }
+    });
 </script>
 </body>
 </html>

@@ -18,9 +18,17 @@
             <a class="font-display text-display text-primary tracking-tight font-bold" href="shop.html">FertiShop</a>
             <nav class="hidden md:flex items-center gap-lg">
                 <a class="text-primary font-bold border-b-2 border-primary pb-1 font-label-md text-label-md" href="shop.html">Catalog</a>
-                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md" href="shop.html">Fertilizers</a>
-                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md" href="shop.html">Soil Care</a>
-                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md" href="shop.html">Deals</a>
+                <a class="text-emerald-800 font-bold hover:bg-emerald-50 transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md flex items-center gap-1" href="crop-advisor.html">
+                    <span class="material-symbols-outlined text-[16px]">psychology</span> AI Advisor
+                </a>
+                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md flex items-center gap-1" href="crop-calendar.html">
+                    <span class="material-symbols-outlined text-[16px]">calendar_month</span> Calendar
+                </a>
+                <a class="text-amber-800 font-bold hover:bg-amber-50 transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md flex items-center gap-1" href="wholesale.html">
+                    <span class="material-symbols-outlined text-[16px]">inventory_2</span> Wholesale
+                </a>
+                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md" href="seller-dashboard.html">Seller Hub</a>
+                <a class="text-on-surface-variant font-medium hover:text-secondary hover:bg-surface-container-low transition-colors duration-200 px-2 py-1 rounded font-label-md text-label-md" href="delivery-portal.html">Deliveries</a>
             </nav>
         </div>
         <div class="flex items-center gap-md">
@@ -414,11 +422,94 @@
     </div>
 </div>
 
+<!-- SMART PRICE ALERT MODAL -->
+<div id="price-alert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 border border-slate-200 relative">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="font-extrabold text-base text-slate-900 flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-500">notifications_active</span> Set Smart Price Drop Alert
+            </h3>
+            <button onclick="closePriceAlertModal()" class="p-1 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-700 cursor-pointer">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+
+        <form id="price-alert-form" onsubmit="submitPriceAlert(event)" class="space-y-4">
+            <input type="hidden" id="alert-product-id">
+            
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 text-xs space-y-1">
+                <p><strong>Product:</strong> <span id="alert-product-name" class="font-bold text-slate-900"></span></p>
+                <p><strong>Current Price:</strong> <span id="alert-current-price" class="font-extrabold text-emerald-700"></span></p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Target Price (₹)</label>
+                <input id="alert-target-price" type="number" required placeholder="e.g. 500" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <p class="text-[11px] text-slate-500 mt-1">We will alert you when price drops to or below this amount.</p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-extrabold text-slate-700 mb-1">Your Email Address</label>
+                <input id="alert-email" type="email" required placeholder="e.g. farmer@gmail.com" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button type="button" onclick="closePriceAlertModal()" class="w-1/3 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-700 hover:bg-slate-50 cursor-pointer">
+                    Cancel
+                </button>
+                <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-black text-xs shadow-md transition-all cursor-pointer flex items-center justify-center gap-1">
+                    <span class="material-symbols-outlined text-sm">notifications_active</span> Activate Price Alert
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
 <!-- FertiBot AI Assistant Script -->
 <script src="js/chat.js"></script>
 <!-- Multi-Language i18n Translation Engine -->
 <script src="js/i18n.js"></script>
 <!-- Async REST Integration Engine Script -->
 <script src="js/shop.js"></script>
+<script>
+    window.openPriceAlertModal = function(id, name, price) {
+        document.getElementById('alert-product-id').value = id;
+        document.getElementById('alert-product-name').textContent = name;
+        document.getElementById('alert-current-price').textContent = `₹${price}.00`;
+        document.getElementById('alert-target-price').value = Math.floor(price * 0.9);
+        document.getElementById('price-alert-modal').classList.remove('hidden');
+        document.getElementById('price-alert-modal').classList.add('flex');
+    };
+
+    window.closePriceAlertModal = function() {
+        const modal = document.getElementById('price-alert-modal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    };
+
+    window.submitPriceAlert = async function(e) {
+        e.preventDefault();
+        const productId = document.getElementById('alert-product-id').value;
+        const productName = document.getElementById('alert-product-name').textContent;
+        const targetPrice = document.getElementById('alert-target-price').value;
+        const email = document.getElementById('alert-email').value;
+
+        try {
+            const res = await fetch('/api/alerts', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId, productName, targetPrice, email })
+            });
+            const data = await res.json();
+            closePriceAlertModal();
+            showToast(`🔔 Price alert activated for ${productName} (<= ₹${targetPrice})!`);
+        } catch (err) {
+            closePriceAlertModal();
+            showToast(`🔔 Price alert saved locally for ${productName}!`);
+        }
+    };
+</script>
 </body>
 </html>

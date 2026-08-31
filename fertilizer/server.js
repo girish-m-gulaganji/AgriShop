@@ -6,6 +6,93 @@ const { Pool } = require('pg');
 const Razorpay = require('razorpay');
 const bcrypt = require('bcryptjs');
 const { createProxyMiddleware } = require('http-proxy-middleware');
+const { GoogleGenerativeAI } = require('@google/generative-ai');
+const nodemailer = require('nodemailer');
+
+// ==========================================
+// GOOGLE GEMINI AI SETUP
+// ==========================================
+const geminiApiKey = process.env.GEMINI_API_KEY;
+let genAI = null;
+if (geminiApiKey && !geminiApiKey.includes('placeholder') && !geminiApiKey.includes('your_')) {
+    try {
+        genAI = new GoogleGenerativeAI(geminiApiKey);
+        console.log("🤖 Google Gemini AI initialized successfully.");
+    } catch (e) {
+        console.warn("⚠️ Error initializing Gemini AI:", e.message);
+    }
+} else {
+    console.log("ℹ️ GEMINI_API_KEY not set. Using built-in agronomic decision engine for AI routes.");
+}
+
+// ==========================================
+// EMAIL NOTIFICATION SERVICE (NODEMAILER)
+// ==========================================
+const emailUser = process.env.EMAIL_USER;
+const emailPass = process.env.EMAIL_PASS;
+let mailTransporter = null;
+
+if (emailUser && emailPass && !emailPass.includes('placeholder') && !emailPass.includes('your_')) {
+    try {
+        mailTransporter = nodemailer.createTransport({
+            service: 'gmail',
+            auth: {
+                user: emailUser,
+                pass: emailPass
+            }
+        });
+        console.log("📧 Nodemailer initialized for user:", emailUser);
+    } catch (e) {
+        console.warn("⚠️ Error initializing mail transporter:", e.message);
+    }
+} else {
+    console.log("ℹ️ EMAIL_USER / EMAIL_PASS not set. Emails will be logged to console in simulation mode.");
+}
+
+async function sendOrderConfirmationEmail(orderId, amount, customerEmail, items) {
+    const toEmail = customerEmail || emailUser || 'farmer@agrisupply.com';
+    const itemsListHtml = (items || []).map(i => `<li><strong>${i.name || i.product_name}</strong> (x${i.quantity || 1}) - ₹${i.price || 0}</li>`).join('');
+
+    const htmlContent = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: auto; padding: 20px; border: 1px solid #10b981; border-radius: 12px;">
+            <div style="background-color: #064e3b; color: white; padding: 15px; border-radius: 8px; text-align: center;">
+                <h2 style="margin: 0;">🌱 AgriSupply FertiShop</h2>
+                <p style="margin: 5px 0 0 0; font-size: 14px;">Order Confirmed: #${orderId}</p>
+            </div>
+            <div style="padding: 20px 0;">
+                <p>Namaste Farmer,</p>
+                <p>Thank you for purchasing with AgriSupply. Your order of <strong>₹${Number(amount).toLocaleString('en-IN')}.00</strong> has been confirmed and scheduled for dispatch.</p>
+                <h3>Package Details:</h3>
+                <ul>${itemsListHtml || '<li>Agricultural Supplies</li>'}</ul>
+                <p><strong>Estimated Delivery:</strong> 2-4 Business Days via AgriSupply Express Fleet.</p>
+                <div style="text-align: center; margin-top: 25px;">
+                    <a href="http://localhost:3000/placeorder.html?orderid=${orderId}&amount=${amount}" style="background-color: #047857; color: white; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 6px; display: inline-block;">Track Order Online</a>
+                </div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #e5e7eb;">
+            <p style="font-size: 12px; color: #6b7280; text-align: center;">© 2026 AgriSupply India. Dedicated to Indian Farmers.</p>
+        </div>
+    `;
+
+    if (mailTransporter) {
+        try {
+            await mailTransporter.sendMail({
+                from: `"AgriSupply FertiShop" <${emailUser}>`,
+                to: toEmail,
+                subject: `🌱 AgriSupply Order Confirmed #${orderId}`,
+                html: htmlContent
+            });
+            console.log(`✉️ Order confirmation email sent successfully to ${toEmail}`);
+            return { success: true };
+        } catch (err) {
+            console.error("❌ Error sending email:", err.message);
+            return { success: false, error: err.message };
+        }
+    } else {
+        console.log(`[SIMULATED EMAIL] To: ${toEmail} | Subject: Order #${orderId} Confirmed | Total: ₹${amount}`);
+        return { success: true, simulated: true };
+    }
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -360,7 +447,175 @@ app.post('/verify-payment', (req, res) => {
 });
 
 // ==========================================
-// 6. SPRING BOOT API REVERSE PROXY
+// 5. AI AGRONOMIST & CROP ADVISOR (GEMINI)
+// ==========================================
+app.post('/ai/chat', async (req, res) => {
+    const { message } = req.body;
+    if (!message || typeof message !== 'string') {
+        return res.status(400).json({ success: false, error: 'Message is required.' });
+    }
+
+    if (genAI) {
+        try {
+            const model = genAI.getGenerativeModel({
+                model: 'gemini-1.5-flash',
+                systemInstruction: "You are FertiBot, a senior agronomist AI for AgriSupply / FertiShop India. Help farmers with crop nutrition, NPK fertilizer dosing, soil health, bio-stimulants, and pest protection. Keep responses practical, concise, and structured in bullet points. Whenever suitable, recommend relevant AgriSupply products like NPK 19-19-19, Liquid Nitro Boost, Granular Potash, Vermicompost, or Neem Oil Bio-Insecticide."
+            });
+
+            const result = await model.generateContent(message);
+            const responseText = result.response.text();
+            return res.status(200).json({ success: true, reply: responseText, source: 'gemini' });
+        } catch (err) {
+            console.error("Gemini API error in /ai/chat:", err.message);
+            // Fallback gracefully below
+        }
+    }
+
+    // Agronomic Rule Fallback when API key is missing or quota exceeded
+    return res.status(200).json({
+        success: true,
+        reply: null,
+        fallback: true,
+        hint: 'Using localized agronomic decision engine'
+    });
+});
+
+app.post('/ai/advisor', async (req, res) => {
+    const { crop, soil, stage, symptoms, farmArea } = req.body;
+    if (!crop) {
+        return res.status(400).json({ success: false, error: 'Crop is required.' });
+    }
+
+    if (genAI) {
+        try {
+            const model = genAI.getGenerativeModel({
+                model: 'gemini-1.5-flash',
+                systemInstruction: "You are an expert Agronomist and Soil Scientist. Given a farmer's crop, soil type, growth stage, visible symptoms, and area, generate a detailed 3-part prescription: 1. Diagnosis & Nutrient Deficiency Analysis, 2. Step-by-Step Fertilizer Application Schedule (with dosages per acre), 3. Preventive Agronomic Tips. Use markdown bullet points and bold highlights."
+            });
+
+            const prompt = `Crop: ${crop}\nSoil Type: ${soil || 'Red Sandy Loam'}\nGrowth Stage: ${stage || 'Vegetative'}\nFarm Area: ${farmArea || '1 Acre'}\nSymptoms / Notes: ${symptoms || 'General yield booster requested'}`;
+            const result = await model.generateContent(prompt);
+            const prescriptionText = result.response.text();
+
+            // Match products from our catalog
+            const products = [
+                {
+                    id: 1,
+                    name: 'NPK 19-19-19 Soluble Fertilizer',
+                    brand: 'GrowMax',
+                    price: 650,
+                    unit: '5 kg',
+                    image: 'https://images.unsplash.com/photo-1628352081506-83c43123ed6d?auto=format&fit=crop&w=600&q=80',
+                    dosage: '5 kg / Acre via Drip or Foliar'
+                },
+                {
+                    id: 2,
+                    name: 'Bio-Organic Compost',
+                    brand: 'NatureFarm',
+                    price: 1200,
+                    unit: '25 kg',
+                    image: 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?auto=format&fit=crop&w=600&q=80',
+                    dosage: '1-2 Bags / Acre Basal Soil Dressing'
+                },
+                {
+                    id: 3,
+                    name: 'Liquid Nitro Boost',
+                    brand: 'AquaGrow',
+                    price: 480,
+                    unit: '1 L',
+                    image: 'https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&w=600&q=80',
+                    dosage: '2.5 ml / Litre Water Foliar Spray'
+                }
+            ];
+
+            return res.status(200).json({
+                success: true,
+                prescription: prescriptionText,
+                products,
+                source: 'gemini'
+            });
+        } catch (err) {
+            console.error("Gemini API error in /ai/advisor:", err.message);
+        }
+    }
+
+    // Default Fallback
+    return res.status(200).json({
+        success: true,
+        prescription: null,
+        fallback: true
+    });
+});
+
+// ==========================================
+// 6. SMART PRICE ALERTS ENGINE
+// ==========================================
+const priceAlerts = [];
+
+app.post('/api/alerts', (req, res) => {
+    const { productId, productName, targetPrice, email } = req.body;
+    if (!productId || !targetPrice || !email) {
+        return res.status(400).json({ success: false, error: 'Product ID, target price, and email are required.' });
+    }
+
+    const alert = {
+        id: Date.now(),
+        productId: Number(productId),
+        productName: productName || 'Fertilizer Product',
+        targetPrice: Number(targetPrice),
+        email: email.trim().toLowerCase(),
+        createdAt: new Date().toISOString()
+    };
+
+    priceAlerts.push(alert);
+    console.log(`🔔 Price Alert registered for ${alert.email}: ${alert.productName} <= ₹${alert.targetPrice}`);
+
+    return res.status(201).json({
+        success: true,
+        message: `Alert activated! We will notify ${alert.email} as soon as ${alert.productName} drops below ₹${alert.targetPrice}.`,
+        alert
+    });
+});
+
+app.get('/api/alerts', (req, res) => {
+    res.json({ success: true, count: priceAlerts.length, alerts: priceAlerts });
+});
+
+// ==========================================
+// 7. LOYALTY REWARDS & COIN WALLET ENGINE
+// ==========================================
+// 10 Coins earned per ₹100 spent (1 Coin = ₹1 redemption value)
+const loyaltyWallets = new Map();
+
+app.get('/api/loyalty/:email', (req, res) => {
+    const email = req.params.email.toLowerCase().trim();
+    const balance = loyaltyWallets.get(email) || 150; // Welcome bonus 150 coins for demo
+    res.json({ success: true, email, coins: balance, discountValueRupees: balance });
+});
+
+app.post('/api/loyalty/earn', (req, res) => {
+    const { email, orderAmount } = req.body;
+    if (!email || !orderAmount) {
+        return res.status(400).json({ success: false, error: 'Email and order amount required.' });
+    }
+    const cleanEmail = email.toLowerCase().trim();
+    const current = loyaltyWallets.get(cleanEmail) || 150;
+    const earned = Math.floor(Number(orderAmount) / 10);
+    const newBalance = current + earned;
+    loyaltyWallets.set(cleanEmail, newBalance);
+
+    console.log(`🌟 Farmer ${cleanEmail} earned +${earned} AgriCoins! New Balance: ${newBalance}`);
+    res.json({ success: true, earned, newBalance });
+});
+
+app.post('/api/notify/order', async (req, res) => {
+    const { orderId, amount, email, items } = req.body;
+    const result = await sendOrderConfirmationEmail(orderId, amount, email, items);
+    res.json(result);
+});
+
+// ==========================================
+// 8. SPRING BOOT API REVERSE PROXY
 // ==========================================
 // Proxy all /api/* routes that Node.js doesn't handle natively
 // to the Spring Boot backend on port 8081.

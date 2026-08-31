@@ -519,11 +519,17 @@ function renderProducts(products) {
                             <span class="text-primary font-bold text-lg">₹${price.toLocaleString('en-IN')}</span>
                         </div>
                         
-                        <button onclick="addToCart(${product.product_id}, '${cleanProductName}', ${price}, '${imageUrl}', event)" 
-                                class="btn bg-emerald-700 text-white px-4 py-2 rounded-full flex items-center gap-1 hover:bg-emerald-800 transition-all shadow-sm font-medium text-xs cursor-pointer">
-                            <span class="material-symbols-outlined text-[16px]">shopping_cart</span>
-                            <span>Add</span>
-                        </button>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openPriceAlertModal(${product.product_id}, '${cleanProductName}', ${price})" 
+                                    class="p-2 bg-slate-100 text-slate-700 hover:bg-amber-100 hover:text-amber-900 rounded-full transition-all cursor-pointer" title="Set Price Drop Alert">
+                                <span class="material-symbols-outlined text-[16px]">notifications_active</span>
+                            </button>
+                            <button onclick="addToCart(${product.product_id}, '${cleanProductName}', ${price}, '${imageUrl}', event)" 
+                                    class="btn bg-emerald-700 text-white px-3.5 py-2 rounded-full flex items-center gap-1 hover:bg-emerald-800 transition-all shadow-sm font-medium text-xs cursor-pointer">
+                                <span class="material-symbols-outlined text-[16px]">shopping_cart</span>
+                                <span>Add</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>

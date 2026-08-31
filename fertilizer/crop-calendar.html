@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seasonal Crop Calendar | AgriSupply FertiShop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+</head>
+<body class="bg-slate-50 font-sans text-slate-800 antialiased min-h-full flex flex-col justify-between">
+
+    <!-- Top Nav Header -->
+    <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="shop.html" class="flex items-center gap-2 text-xl font-extrabold text-emerald-400">
+                <span class="material-symbols-outlined text-3xl">calendar_month</span>
+                <span>AgriSupply <span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded-md uppercase tracking-wider font-extrabold ml-1">Crop Calendar</span></span>
+            </a>
+            <div class="flex items-center gap-4">
+                <a href="shop.html" class="text-slate-300 hover:text-white text-sm font-medium flex items-center gap-1">
+                    <span class="material-symbols-outlined text-lg">store</span> Market
+                </a>
+                <a href="crop-advisor.html" class="text-slate-300 hover:text-white text-sm font-medium flex items-center gap-1">
+                    <span class="material-symbols-outlined text-lg">psychology</span> AI Advisor
+                </a>
+                <a href="cart.html" class="text-slate-300 hover:text-white text-sm font-medium flex items-center gap-1">
+                    <span class="material-symbols-outlined text-lg">shopping_cart</span> Cart
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+        
+        <!-- Header Banner -->
+        <div class="mb-8 bg-slate-900 text-white p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row justify-between md:items-center gap-4">
+            <div>
+                <span class="text-amber-400 text-xs font-extrabold uppercase tracking-widest flex items-center gap-1">
+                    <span class="material-symbols-outlined text-sm">event_note</span> Seasonal Fertilizer Timeline
+                </span>
+                <h1 id="crop-banner-name" class="text-2xl sm:text-3xl font-extrabold mt-1">Paddy / Rice (Oryza sativa)</h1>
+                <p class="text-slate-300 text-xs sm:text-sm mt-1">Stage-by-stage agronomic dosing timeline for peak harvest yield</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="bg-slate-800 px-4 py-2 rounded-2xl border border-slate-700 text-right">
+                    <p class="text-[11px] text-slate-400 uppercase font-bold">Crop Duration</p>
+                    <p id="crop-banner-duration" class="text-base font-extrabold text-amber-400">120 - 145 Days</p>
+                </div>
+                <div class="bg-emerald-900 px-4 py-2 rounded-2xl border border-emerald-700 text-right">
+                    <p class="text-[11px] text-emerald-200 uppercase font-bold">Growing Season</p>
+                    <p id="crop-banner-season" class="text-base font-extrabold text-white">Kharif / Rabi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls: Crop Selector -->
+        <div class="bg-white rounded-3xl shadow-xs border border-slate-200 p-6 mb-8 flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-700 text-2xl">eco</span>
+                <div>
+                    <h3 class="font-extrabold text-sm text-slate-900">Select Your Crop Schedule</h3>
+                    <p class="text-xs text-slate-500">View complete fertilizer prescription schedule</p>
+                </div>
+            </div>
+            <select id="calendar-crop-select" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option value="rice">🌾 Paddy / Rice</option>
+                <option value="sugarcane">🎋 Sugarcane</option>
+                <option value="cotton">☁️ Cotton</option>
+                <option value="tomato">🍅 Tomato & Chilli</option>
+            </select>
+        </div>
+
+        <!-- Timeline Container -->
+        <div class="bg-white rounded-3xl shadow-xs border border-slate-200 p-6 sm:p-10">
+            <h2 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-700">timeline</span> Growth Stages & Application Windows
+            </h2>
+
+            <div id="calendar-timeline" class="space-y-2">
+                <!-- Dynamically populated by js/crop-calendar.js -->
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 py-6 text-center bg-white text-xs text-slate-500 mt-12">
+        <p>© 2026 AgriSupply FertiShop. Precision Agronomic Timelines.</p>
+    </footer>
+
+    <script src="js/crop-calendar.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>
