@@ -1,82 +1,68 @@
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    "colors": {
-                        "on-tertiary": "#ffffff",
-                        "on-surface": "#191c1a",
-                        "surface-dim": "#d8dbd6",
-                        "primary-fixed": "#baeed9",
-                        "error": "#ba1a1a",
-                        "primary": "#003629",
-                        "tertiary-fixed": "#e0e3e1",
-                        "surface-bright": "#f7faf5",
-                        "on-tertiary-fixed": "#181c1b",
-                        "surface-container-high": "#e6e9e4",
-                        "on-primary-fixed-variant": "#1d4f40",
-                        "tertiary-fixed-dim": "#c4c7c5",
-                        "primary-fixed-dim": "#9ed1bd",
-                        "background": "#f7faf5",
-                        "on-primary-fixed": "#002117",
-                        "secondary-fixed-dim": "#73d9b5",
-                        "on-secondary-fixed-variant": "#00513d",
-                        "error-container": "#ffdad6",
-                        "surface-container-low": "#f1f4f0",
-                        "surface-container": "#ecefea",
-                        "on-surface-variant": "#404945",
-                        "on-tertiary-container": "#b0b3b2",
-                        "outline": "#707974",
-                        "secondary-fixed": "#8ff6d0",
-                        "secondary": "#006c52",
-                        "tertiary": "#2b302f",
-                        "primary-container": "#1b4d3e",
-                        "surface-variant": "#e0e3df",
-                        "on-error-container": "#93000a",
-                        "inverse-surface": "#2d312e",
-                        "tertiary-container": "#424645",
-                        "surface-tint": "#376757",
-                        "on-primary-container": "#8abda9",
-                        "surface": "#f7faf5",
-                        "secondary-container": "#8ff6d0",
-                        "on-secondary-fixed": "#002117",
-                        "on-background": "#191c1a",
-                        "inverse-on-surface": "#eff2ed",
-                        "on-secondary-container": "#007257",
-                        "on-primary": "#ffffff",
-                        "inverse-primary": "#9ed1bd",
-                        "outline-variant": "#c0c9c3",
-                        "on-secondary": "#ffffff",
-                        "surface-container-highest": "#e0e3df",
-                        "on-tertiary-fixed-variant": "#434846",
-                        "surface-container-lowest": "#ffffff",
-                        "on-error": "#ffffff"
-                    },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "sm": "12px",
-                        "gutter": "12px",
-                        "lg": "24px",
-                        "base": "8px",
-                        "xl": "32px",
-                        "xs": "4px",
-                        "md": "16px",
-                        "container-margin": "20px"
-                    },
-                    "fontFamily": {
-                        "label-sm": ["Inter"],
-                        "body-lg": ["Inter"],
-                        "headline-lg": ["Inter"],
-                        "label-md": ["Inter"],
-                        "display": ["Inter"],
-                        "body-md": ["Inter"],
-                        "headline-md": ["Inter"]
-                    }
-                }
+tailwind.config = {
+    darkMode: "class",
+    theme: {
+        extend: {
+            "colors": {
+                "primary": "#2d6a4f",
+                "primary-container": "#1b4332",
+                "primary-fixed": "#d8f3dc",
+                "primary-fixed-dim": "#b7e4c7",
+                "on-primary": "#ffffff",
+                "on-primary-container": "#b7e4c7",
+                "secondary": "#c85a3a",
+                "secondary-container": "#e07a5f",
+                "secondary-fixed": "#fde2d8",
+                "secondary-fixed-dim": "#f8c2af",
+                "on-secondary": "#ffffff",
+                "on-secondary-container": "#ffffff",
+                "tertiary": "#785938",
+                "tertiary-container": "#8f6d48",
+                "on-tertiary": "#ffffff",
+                "background": "#faf8f5",
+                "surface": "#faf8f5",
+                "surface-bright": "#ffffff",
+                "surface-dim": "#eae4d8",
+                "surface-container-lowest": "#ffffff",
+                "surface-container-low": "#f4f0eb",
+                "surface-container": "#eae4d8",
+                "surface-container-high": "#dfd7c8",
+                "surface-container-highest": "#d4cbb8",
+                "on-background": "#1c1917",
+                "on-surface": "#1c1917",
+                "on-surface-variant": "#57534e",
+                "outline": "#78716c",
+                "outline-variant": "#d6cebf",
+                "error": "#ba1a1a",
+                "error-container": "#ffdad6",
+                "on-error": "#ffffff"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.375rem",
+                "lg": "0.75rem",
+                "xl": "1rem",
+                "2xl": "1.5rem",
+                "3xl": "2rem",
+                "full": "9999px"
+            },
+            "spacing": {
+                "xs": "4px",
+                "base": "8px",
+                "sm": "12px",
+                "md": "16px",
+                "lg": "24px",
+                "xl": "32px",
+                "gutter": "12px",
+                "container-margin": "20px"
+            },
+            "fontFamily": {
+                "display": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                "headline-lg": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                "headline-md": ["Plus Jakarta Sans", "Inter", "sans-serif"],
+                "body-lg": ["Inter", "sans-serif"],
+                "body-md": ["Inter", "sans-serif"],
+                "label-md": ["Inter", "sans-serif"],
+                "label-sm": ["Inter", "sans-serif"]
             }
         }
-    
+    }
+};

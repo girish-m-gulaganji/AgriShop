@@ -521,11 +521,11 @@ function renderProducts(products) {
                         
                         <div class="flex items-center gap-1.5">
                             <button onclick="openPriceAlertModal(${product.product_id}, '${cleanProductName}', ${price})" 
-                                    class="p-2 bg-slate-100 text-slate-700 hover:bg-amber-100 hover:text-amber-900 rounded-full transition-all cursor-pointer" title="Set Price Drop Alert">
+                                    class="p-2 bg-[#f4f0eb] text-[#57534e] hover:bg-[#fde2d8] hover:text-[#c85a3a] rounded-full transition-all cursor-pointer border border-[#d6cebf]" title="Set Price Drop Alert">
                                 <span class="material-symbols-outlined text-[16px]">notifications_active</span>
                             </button>
                             <button onclick="addToCart(${product.product_id}, '${cleanProductName}', ${price}, '${imageUrl}', event)" 
-                                    class="btn bg-emerald-700 text-white px-3.5 py-2 rounded-full flex items-center gap-1 hover:bg-emerald-800 transition-all shadow-sm font-medium text-xs cursor-pointer">
+                                    class="btn bg-[#2d6a4f] text-white px-4 py-2 rounded-full flex items-center gap-1 hover:bg-[#1b4332] active:scale-95 transition-all shadow-sm font-medium text-xs cursor-pointer">
                                 <span class="material-symbols-outlined text-[16px]">shopping_cart</span>
                                 <span>Add</span>
                             </button>
