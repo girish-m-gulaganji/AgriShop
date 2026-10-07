@@ -18,7 +18,7 @@ if (Get-Command "docker" -ErrorAction SilentlyContinue) {
     mvn clean package -DskipTests
 
     Write-Host "[2/3] Starting Spring Boot Backend on port 8081..." -ForegroundColor Cyan
-    Start-Process -FilePath "java" -ArgumentList "-jar","target/agrisupply-0.0.1-SNAPSHOT.jar","--spring.profiles.active=h2" -NoNewWindow
+    Start-Process -FilePath "java" -ArgumentList "-jar","target/agrisupply-backend-0.0.1-SNAPSHOT.jar","--spring.profiles.active=h2" -NoNewWindow
 
     # 3. Start Web App
     Write-Host "[3/3] Starting Node.js Web Server..." -ForegroundColor Cyan

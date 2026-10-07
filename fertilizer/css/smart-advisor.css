@@ -1,0 +1,97 @@
+/* Smart Advisor CSS */
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Base resets & transitions */
+.transition-all {
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+}
+
+/* Card hover effects */
+.recommendation-card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.recommendation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+/* Golden border for #1 rank */
+.rank-1-card {
+    border: 2px solid #fbbf24;
+    box-shadow: 0 0 15px -3px rgba(251, 191, 36, 0.4);
+}
+
+/* Rank badges */
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 12px;
+    color: white;
+}
+.rank-gold { background: linear-gradient(135deg, #fbbf24, #d97706); }
+.rank-silver { background: linear-gradient(135deg, #e5e7eb, #9ca3af); color: #1f2937; }
+.rank-bronze { background: linear-gradient(135deg, #fcd34d, #b45309); }
+.rank-gray { background: #9ca3af; }
+
+/* Confidence meter */
+.confidence-track {
+    width: 100%;
+    height: 8px;
+    background-color: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.confidence-fill {
+    height: 100%;
+    background-color: #10b981;
+    border-radius: 4px;
+    width: 0%; /* Initial state for animation */
+    transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Custom Scrollbar for inner elements if needed */
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+/* Chart container */
+.chart-container {
+    width: 100%;
+    overflow: hidden;
+    height: 0;
+    transition: height 0.3s ease;
+}
+.chart-container.expanded {
+    height: 200px;
+    margin-top: 1rem;
+}
+canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+/* Print Friendly */
+@media print {
+    header, footer, .hero-banner, form, button {
+        display: none !important;
+    }
+    body {
+        background: white !important;
+        color: black !important;
+    }
+    .recommendation-card {
+        break-inside: avoid;
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+    }
+}
