@@ -1,18 +1,22 @@
 // AgriSupply Offline Service Worker (Cache First for Rural Farmers)
 
-const CACHE_NAME = 'agrisupply-v1';
+const CACHE_NAME = 'agrisupply-v2';
 const ASSETS_TO_CACHE = [
     '/shop.html',
     '/cart.html',
     '/placeorder.html',
+    '/smart-advisor.html',
+    '/crop-calendar.html',
     '/seller-dashboard.html',
     '/delivery-portal.html',
     '/admin-dashboard.html',
     '/js/shop.js',
     '/js/cart.js',
+    '/js/smart-advisor.js',
     '/js/i18n.js',
     '/js/invoice.js',
-    '/js/chat.js'
+    '/js/chat.js',
+    '/manifest.json'
 ];
 
 self.addEventListener('install', (event) => {

@@ -1,21 +1,43 @@
 {
-  "name": "AgriSupply Agricultural Marketplace",
+  "name": "AgriSupply - Smart Crop & Fertilizer App",
   "short_name": "AgriSupply",
-  "description": "Premium fertilizers, seeds, pesticides, and crop advisory for farmers",
+  "description": "Smart crop advisory, AI leaf disease scanner, fertilizer dosage calculator & marketplace for Indian farmers",
   "start_url": "/shop.html",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#052e16",
-  "theme_color": "#15803d",
+  "orientation": "portrait",
+  "background_color": "#022c22",
+  "theme_color": "#064e3b",
+  "categories": ["shopping", "business", "productivity", "utilities"],
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/628/628283.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "https://cdn-icons-png.flaticon.com/512/628/628283.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "AI Leaf Scanner",
+      "url": "/shop.html#tools-hub",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/628/628283.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Crop Advisor",
+      "url": "/smart-advisor.html",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/628/628283.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Fertilizer Store",
+      "url": "/shop.html",
+      "icons": [{ "src": "https://cdn-icons-png.flaticon.com/512/628/628283.png", "sizes": "192x192" }]
     }
   ]
 }

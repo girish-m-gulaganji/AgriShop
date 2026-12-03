@@ -26,3 +26,10 @@ target/
 *.sw?
 .DS_Store
 Thumbs.db
+
+# Android SDK & Gradle build artifacts
+fertilizer/android/cmdline-tools/
+fertilizer/android/.gradle/
+fertilizer/android/app/build/
+fertilizer/android/local.properties
+

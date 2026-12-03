@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">AgriSupply</string>
+    <string name="app_url">http://localhost:3000/shop.html</string>
+</resources>
